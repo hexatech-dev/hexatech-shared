@@ -52,6 +52,10 @@
     "./geo": {
       "types": "./dist/geo.d.ts",
       "default": "./dist/geo.js"
+    },
+    "./clarity": {
+      "types": "./dist/clarity.d.ts",
+      "default": "./dist/clarity.js"
     }
   },
   "files": [

@@ -11,7 +11,8 @@ Node-only (they import `ws`/`jose`/`express`/`fs`/`child_process`).
 `@supabase/supabase-js`) — never add a Node-only import to these two.
 `./email`/`./contact` are Node-only (`resend`). `./whatsapp` has no Node-only
 imports but is **server-only** because it carries a shared API key. `./geo`
-is browser-safe with no dependencies at all (`fetch` + `navigator`).
+is browser-safe with no dependencies at all (`fetch` + `navigator`), and so
+is `./clarity` (guarded `window`/`document`).
 
 ## Modules
 
@@ -77,6 +78,19 @@ is browser-safe with no dependencies at all (`fetch` + `navigator`).
   search link) and `DEFAULT_MAP_CENTER_INDIA`. Framework-free: React Query
   hooks and the map UI (Leaflet) stay in each product. Generalized from
   sportik's tournament location picker.
+- **`@hexatech-dev/shared/clarity`** — Microsoft Clarity (session
+  recordings + heatmaps): `initClarity({ projectId, enabled?, tags? })`
+  installs the official queue stub and injects the `clarity.ms` tag once
+  (idempotent, SSR-safe, off when the id is missing/invalid or `enabled` is
+  false), plus `clarityIdentify` (opaque user id only — no friendly-name
+  parameter, by policy), `claritySetTag`, `clarityEvent`, `clarityUpgrade`,
+  `clarityConsent` (Consent API v2) and `isClarityActive`. Every command is a
+  no-op until init succeeds, so call sites need no guards. Framework-free:
+  where to init and when to re-identify stays in each product. **Read
+  [`docs/clarity.md`](docs/clarity.md) before integrating** — it is the
+  cross-product guideline (project-per-surface, env vars, standard tags,
+  identify/masking/consent policy, privacy text, Play Data Safety, adoption
+  checklist). First adopter: sportik.
 - **`@hexatech-dev/shared/logger`** — `createLogger` (console-backed,
   `timestamp [source] message` shape, env-gated debug verbosity via
   `DEBUG_API`) and `createRequestLogger` (Express middleware — one debug
@@ -132,11 +146,11 @@ current drift at any time with `scripts/check-consumer-pins.sh`.
 | --- | --- | --- |
 | credbox-monorepo | v0.5.3 | v0.5.2 |
 | jalkhata-monorepo (root) | v0.5.3 | v0.6.1 |
-| jalkhata-monorepo/www | (missing) | — |
+| jalkhata-monorepo/web | v0.1.4 | — |
 | janmat-monorepo | v0.5.3 | v0.6.1 |
-| sportik-monorepo (root) | v0.5.3 | v0.7.0 |
-| sportik-monorepo/server | v0.5.3 | — |
-| sportik-monorepo/web | v0.3.1 | — |
+| sportik-monorepo (root) | v0.7.0 | v0.7.0 |
+| sportik-monorepo/server | v0.6.0 | — |
+| sportik-monorepo/web | v0.7.0 | — |
 | hexatech-website | v0.3.2 | — |
 
 When bumping a tag: land it in a test-user repo (janmat, jalkhata) first,

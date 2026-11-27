@@ -19,7 +19,7 @@ echo
 CONSUMERS=(
   "credbox-monorepo/package.json"
   "jalkhata-monorepo/package.json"
-  "jalkhata-monorepo/www/package.json"
+  "jalkhata-monorepo/web/package.json"
   "janmat-monorepo/package.json"
   "sportik-monorepo/package.json"
   "sportik-monorepo/server/package.json"
