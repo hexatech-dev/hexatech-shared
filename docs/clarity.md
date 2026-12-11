@@ -89,6 +89,12 @@ export function setClarityUser(userId: string | null) {
 Call `setClarityUser(user?.id ?? null)` from the auth provider whenever the
 Supabase user changes.
 
+If the app uses `<BrowserRouter>` instead of a data router
+(`createBrowserRouter`), there is no `router.subscribe`. Mount a small
+render-nothing component inside the router instead. It reads `useLocation().key`
+and the auth user, and calls the same identify logic in `useEffect`s.
+jalkhata's `client/src/app/components/analytics-sync.tsx` is the reference.
+
 **Next.js marketing site:** add a `"use client"` component that renders
 nothing, and mount it in the root `app/layout.tsx` next to any other
 analytics:
@@ -250,18 +256,11 @@ Clarity silently stops recording.
    pointer to it in the product's `CLAUDE.md`.
 7. Run the verification checklist (section 13).
 
-### Jalkhata specifics (next adopter)
+### Adopters
 
-- **App (`client/`, Vite + Capacitor):** pinned at `v0.5.3`.
-  - Init goes in `client/src/app/main.tsx`, next to `setupAndroid()`.
-  - Native detection already lives in
-    `client/src/shared/lib/setup-android.ts`.
-  - Env vars are documented in `.env.example`.
-- **Web (`web/`, Next.js):** pinned at `v0.1.4`.
-  - Check what changed in `email`/`contact` between `v0.1.4` and the
-    target tag before bumping.
-  - Mount `<ClarityInit />` next to `<Analytics />` in `web/app/layout.tsx`.
-  - The privacy text that mentions Vercel Analytics is at
-    `web/app/privacy/page.tsx`.
+| Product | Pins | App wiring | Web wiring | Notes |
+| --- | --- | --- | --- | --- |
+| sportik | root + `web/` on v0.7.0 | data router → `startClarity({ router })` | `web/components/analytics/ClarityInit.tsx` | `tournament` tag |
+| jalkhata | root + `web/` on v0.7.0 | `<BrowserRouter>` → `app/components/analytics-sync.tsx` | `web/components/analytics-init.tsx` | `role` tag; Strict masking is mandatory (customer PII on most screens) |
 
-The reference implementation is sportik-monorepo. See its `docs/analytics.md`.
+Each adopter documents its own wiring in its `docs/analytics.md`.

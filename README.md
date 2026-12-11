@@ -90,7 +90,16 @@ is `./clarity` (guarded `window`/`document`).
   [`docs/clarity.md`](docs/clarity.md) before integrating** — it is the
   cross-product guideline (project-per-surface, env vars, standard tags,
   identify/masking/consent policy, privacy text, Play Data Safety, adoption
-  checklist). First adopter: sportik.
+  checklist). Adopted by sportik and jalkhata.
+- **`@hexatech-dev/shared/ga`** — Google Analytics 4: `initGa({ measurementId,
+  enabled?, config?, userProperties? })` installs the `gtag` queue stub and
+  injects gtag.js once (idempotent, SSR-safe, off when the `G-…` id is
+  missing/invalid or `enabled` is false). Privacy defaults are fixed, not
+  optional: `send_page_view` is off (products send page views with
+  `gaPageView`, using route templates), Google signals and ad personalisation
+  are off, and there is no User-ID. Plus `gaEvent` (snake_case names),
+  `gaSetUserProperties` and `isGaActive`. Framework-free. **Read
+  [`docs/ga4.md`](docs/ga4.md) before integrating.**
 - **`@hexatech-dev/shared/logger`** — `createLogger` (console-backed,
   `timestamp [source] message` shape, env-gated debug verbosity via
   `DEBUG_API`) and `createRequestLogger` (Express middleware — one debug
@@ -145,8 +154,8 @@ current drift at any time with `scripts/check-consumer-pins.sh`.
 | Consumer | `@hexatech-dev/shared` | `@hexatech-dev/ui` |
 | --- | --- | --- |
 | credbox-monorepo | v0.5.3 | v0.5.2 |
-| jalkhata-monorepo (root) | v0.5.3 | v0.6.1 |
-| jalkhata-monorepo/web | v0.1.4 | — |
+| jalkhata-monorepo (root) | v0.7.0 | v0.6.1 |
+| jalkhata-monorepo/web | v0.7.0 | — |
 | janmat-monorepo | v0.5.3 | v0.6.1 |
 | sportik-monorepo (root) | v0.7.0 | v0.7.0 |
 | sportik-monorepo/server | v0.6.0 | — |

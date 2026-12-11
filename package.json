@@ -1,6 +1,6 @@
 {
   "name": "@hexatech-dev/shared",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Shared DB client, Supabase auth, and email-sending helpers for Hexatech products",
   "license": "UNLICENSED",
   "private": false,
@@ -56,6 +56,10 @@
     "./clarity": {
       "types": "./dist/clarity.d.ts",
       "default": "./dist/clarity.js"
+    },
+    "./ga": {
+      "types": "./dist/ga.d.ts",
+      "default": "./dist/ga.js"
     }
   },
   "files": [
